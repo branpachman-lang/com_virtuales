@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Comunidades Virtuales - Iniciar Sesión</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <h2>Iniciar Sesión</h2>
+        <p>Si es la primera vez que ingresas a Pachakuna,<br/>te invitamos a registrarte.</p>
+
+        <form th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label>Correo institucional</label>
+                <input type="email" name="username" placeholder="correo@institucion.edu.pe" required/>
+            </div>
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" name="password" placeholder="Contraseña" required/>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Iniciar Sesión</button>
+        </form>
+
+        <div class="links">
+            <a th:href="@{/recuperar}">¿Olvidaste tu contraseña?</a> &nbsp;|&nbsp;
+            <a th:href="@{/registro}">Registrarse</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

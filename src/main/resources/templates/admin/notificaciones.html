@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Comunidades Virtuales - Notificaciones</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('inicio')}"></div>
+
+    <div class="main-content">
+        <div class="breadcrumb">Comunidades &nbsp;&gt;&nbsp; Mi comunidad &nbsp;&gt;&nbsp; Inicio &nbsp;&gt;&nbsp; Mis Cursos &nbsp;&gt;&nbsp; Comunicación</div>
+        <h1 class="page-title">Notificaciones</h1>
+
+        <div th:each="n : ${notificaciones}">
+            <div class="notif-item" th:classappend="${n.leido} ? '' : 'unread'"
+                 th:onclick="|abrirModal('modalNotif${n.id}')|">
+                <div>
+                    <div class="notif-title" th:text="${n.titulo}">Solicitud de Acceso a Comunidad Ejemplo 1 Aprobada</div>
+                    <div class="notif-desc" th:text="${n.contenido}">Sujeto, Verbo y Predicado.pdf</div>
+                </div>
+                <button class="check-btn">&#10003;</button>
+            </div>
+
+            <div class="modal-overlay" th:id="'modalNotif' + ${n.id}">
+                <div class="modal-box">
+                    <button class="modal-close" th:onclick="|cerrarModal('modalNotif${n.id}')|">&times;</button>
+                    <h3 th:text="${n.titulo}">Nuevo Anuncio: Solicitud de Acceso a Comunidad Ejemplo 1 Aprobada</h3>
+                    <p class="modal-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                    <div class="modal-actions">
+                        <button class="btn btn-outline" th:onclick="|cerrarModal('modalNotif${n.id}')|">Cancelar</button>
+                        <button class="btn btn-azul">Marcar como Leída</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

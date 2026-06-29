@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Comunidades Virtuales - Eventos Académicos</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('eventos')}"></div>
+
+    <div class="main-content">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div>
+                <h1 class="page-title">Eventos Académicos</h1>
+                <p class="page-subtitle">Gestiona y visualiza todos los seminarios y conferencias programadas.</p>
+            </div>
+            <a class="btn btn-primary" th:href="@{/docente/eventos/crear}">+ Crear Nuevo Evento</a>
+        </div>
+
+        <div class="tabs" data-grupo="eventosTabs">
+            <button class="tab active" onclick="activarTab('eventosTabs', this)">Próximos <span class="badge-estado activo" style="margin-left:4px;">1</span></button>
+            <button class="tab" onclick="activarTab('eventosTabs', this)">Pasados</button>
+        </div>
+
+        <div class="eventos-grid">
+            <div class="evento-card" th:each="ev : ${eventos}">
+                <div class="thumb" th:style="'background-image:url(' + ${ev.imagen} + ')'">
+                    <span class="tag" th:classappend="${ev.tipo}" th:text="${#strings.toUpperCase(ev.tipo)}">TALLER</span>
+                </div>
+                <div class="body">
+                    <div class="titulo" th:text="${ev.titulo}">Taller de Arte Textil o Cerámica</div>
+                    <div class="meta">&#128197; <span th:text="${ev.fecha}">24 de Jun, 2026</span></div>
+                    <div class="meta">&#128337; <span th:text="${ev.hora}">10:00 AM - 02:00 PM</span></div>
+                    <div class="desc" th:text="${ev.descripcion}">Sesiones guiadas por artesanos locales para enseñar técnicas tradicionales de tejido...</div>
+                    <div class="acciones">
+                        <a class="eliminar" th:onclick="|abrirModal('modalEliminarEvento${ev.id}')|">Eliminar</a>
+                        <a class="editar" th:href="@{/docente/eventos/editar/{id}(id=${ev.id})}">Editar datos &#8250;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modales eliminar evento -->
+        <div th:each="ev : ${eventos}">
+            <div class="modal-overlay" th:id="'modalEliminarEvento' + ${ev.id}">
+                <div class="modal-box confirm-danger">
+                    <button class="modal-close" th:onclick="|cerrarModal('modalEliminarEvento${ev.id}')|">&times;</button>
+                    <div class="modal-icon">&#9888;</div>
+                    <h3>¿Eliminar este evento?</h3>
+                    <p class="modal-desc">
+                        Esta acción no se puede deshacer. Se eliminarán permanentemente todos los registros y materiales asociados a:
+                        <br/><strong th:text="${ev.titulo}">Simposio de Innovación Educativa 2024</strong>
+                        <br/><small>ID: EVT-99823-2024</small>
+                    </p>
+                    <div class="modal-actions">
+                        <button class="btn btn-outline" th:onclick="|cerrarModal('modalEliminarEvento${ev.id}')|">Cancelar</button>
+                        <button class="btn btn-danger">&#128465; Eliminar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

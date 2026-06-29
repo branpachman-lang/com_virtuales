@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Comunidades Virtuales - Mensajes</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('mensajes')}"></div>
+
+    <div class="main-content">
+        <div class="breadcrumb">Comunidades &nbsp;&gt;&nbsp; Mi comunidad &nbsp;&gt;&nbsp; Inicio &nbsp;&gt;&nbsp; Mensajes</div>
+
+        <div class="chat-layout">
+            <div class="chat-list">
+                <div class="chat-list-header">
+                    <button class="btn btn-primary btn-block" onclick="abrirModal('modalNuevoMensaje')">+ Nuevo Chat</button>
+                </div>
+                <div class="chat-item" th:each="c : ${conversaciones}" onclick="seleccionarChat(this, this.dataset.nombre)" th:attr="data-nombre=${c.nombre}">
+                    <span class="avatar" th:style="'background:' + ${c.color}" th:text="${c.iniciales}">RP</span>
+                    <div>
+                        <div class="nombre" th:text="${c.nombre}">Rosa Perez</div>
+                        <div class="preview" th:text="${c.ultimoMensaje}">Si sobre el trabajo de Comunicación</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-empty" id="chatEmpty">
+                <span>&#8592;</span>
+                <span>Selecciona un listado de panel<br/>izquierdo para comenzar.</span>
+            </div>
+
+            <div class="chat-window" id="chatWindow" style="display:none;">
+                <div class="chat-header" id="chatHeaderNombre">Rosa Perez</div>
+                <div class="chat-body" id="chatBody">
+                    <div class="bubble recibido">Hola Javier, si dime en que te puedo ayudar.</div>
+                    <div class="bubble enviado">Hola Rosa, ¿cómo estas?</div>
+                    <div class="bubble enviado">Tenia una duda sobre la tarea de Religión.</div>
+                    <div class="bubble recibido">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</div>
+                    <div class="bubble enviado">Y sobre la tarea de Comunicación</div>
+                </div>
+                <form class="chat-input" onsubmit="return enviarMensaje(event)">
+                    <input type="text" id="mensajeInput" placeholder="Escribir Mensaje"/>
+                    <button type="submit" class="btn btn-azul">Enviar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Nuevo Mensaje -->
+<div class="modal-overlay" id="modalNuevoMensaje">
+    <div class="modal-box">
+        <button class="modal-close" onclick="cerrarModal('modalNuevoMensaje')">&times;</button>
+        <h3>Nuevo Mensaje</h3>
+        <div class="form-group">
+            <label>DOCENTE</label>
+            <select>
+                <option>Seleccionar</option>
+                <option th:each="d : ${docentes}" th:text="${d.nombre} + ' (Docente)'">Enrique Vega (Docente)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>MIEMBROS</label>
+            <input type="text" placeholder="Buscar Miembros"/>
+            <div class="member-pick" th:each="m : ${miembrosDisponibles}">
+                <span class="avatar" th:style="'background:' + ${m.color}" th:text="${m.iniciales}">RP</span>
+                <span th:text="${m.nombre}">Rosa Perez</span>
+            </div>
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-outline" onclick="cerrarModal('modalNuevoMensaje')">Cancelar</button>
+            <button class="btn btn-azul">Iniciar Conversación</button>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

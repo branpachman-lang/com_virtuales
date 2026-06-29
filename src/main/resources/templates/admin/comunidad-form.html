@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Comunidades Virtuales - Crear/Editar comunidad</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('comunidades')}"></div>
+
+    <div class="main-content" style="max-width:760px;">
+        <a class="back-link" th:href="@{/admin/comunidades}">&#8592; Volver a comunidades</a>
+
+        <h1 class="page-title" th:text="${esEdicion} ? 'Editar comunidad' : 'Crear comunidad'">Crear comunidad</h1>
+        <p class="page-subtitle" th:text="${esEdicion} ? 'Complete la información para editar una comunidad' : 'Complete la información para crear una nueva comunidad'">
+            Complete la información para crear una nueva comunidad
+        </p>
+
+        <form th:action="${esEdicion} ? @{/admin/comunidades/editar/{id}(id=${comunidad.id})} : @{/admin/comunidades/crear}" method="post">
+
+            <div class="form-group">
+                <label>Nombre de la comunidad <span class="req">*</span></label>
+                <input type="text" name="nombre" placeholder="Ej: Comunidad Asháninka" th:value="${comunidad?.nombre}" required/>
+            </div>
+
+            <div class="form-group">
+                <label>Descripción de la comunidad <span class="req">*</span></label>
+                <textarea name="descripcion" data-maxlength="200" data-counter="descCount"
+                          placeholder="Describe el propósito y los objetivos de la comunidad"
+                          th:text="${comunidad?.descripcion}"></textarea>
+                <div class="char-count"><span id="descCount">0/200</span></div>
+            </div>
+
+            <div class="form-row-2">
+                <div class="form-group radio-card-group">
+                    <label style="margin-bottom:10px;">Privacidad de la comunidad</label>
+                    <div class="radio-option">
+                        <input type="radio" name="privacidad" value="PUBLICA" id="pub" checked/>
+                        <label for="pub" style="margin:0;">
+                            <span class="opt-title">Pública</span>
+                            <span class="opt-desc">Cualquier usuario puede ver y unirse</span>
+                        </label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" name="privacidad" value="PRIVADA" id="priv"/>
+                        <label for="priv" style="margin:0;">
+                            <span class="opt-title">Privada</span>
+                            <span class="opt-desc">Solo usuarios aprobados pueden unirse</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Imagen de la comunidad</label>
+                    <div class="upload-box">
+                        <i>&#8593;</i>
+                        Arrastra una imagen hasta aquí o sube un archivo
+                        <input type="file" name="imagen" style="margin-top:10px;"/>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Roles en la comunidad <span class="req">*</span></label>
+                <table class="data-table">
+                    <thead>
+                    <tr><th>Usuario</th><th>Rol</th><th>Acciones</th></tr>
+                    </thead>
+                    <tbody id="rolesTablaBody">
+                    <tr th:each="m : ${miembrosComunidad}">
+                        <td>
+                            <div class="persona-cell">
+                                <span class="avatar" th:style="'background:' + ${m.color}" th:text="${m.iniciales}">JP</span>
+                                <div>
+                                    <div class="nombre" th:text="${m.nombre}">Juan Perez</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <select class="rol-select" name="rolUsuario">
+                                <option th:selected="${m.rol == 'Docente'}">Docente</option>
+                                <option th:selected="${m.rol == 'Administrador'}">Administrador</option>
+                                <option th:selected="${m.rol == 'Moderador'}">Moderador</option>
+                                <option th:selected="${m.rol == 'Estudiante'}">Estudiante</option>
+                            </select>
+                        </td>
+                        <td>
+                            <button type="button" class="btn-sm btn-outline" onclick="confirmarEliminacion('modalEliminarUsuario')">&#128465;</button>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <button type="button" class="btn btn-outline btn-sm" style="margin-top:10px;">+ Añadir usuario</button>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px;">
+                <a class="btn btn-outline" th:href="@{/admin/comunidades}">Cancelar</a>
+                <button type="button" class="btn btn-primary" onclick="abrirModal('modalGuardarComunidad')">
+                    <span th:text="${esEdicion} ? 'Guardar cambios' : 'Crear comunidad'">Crear comunidad</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal: confirmar guardar -->
+<div class="modal-overlay" id="modalGuardarComunidad">
+    <div class="modal-box">
+        <button class="modal-close" onclick="cerrarModal('modalGuardarComunidad')">&times;</button>
+        <h3>¿Estás seguro que quieres guardar la comunidad?</h3>
+        <p class="modal-desc">Esta acción es irreversible.</p>
+        <div class="modal-actions">
+            <button class="btn btn-outline" onclick="cerrarModal('modalGuardarComunidad')">Cancelar</button>
+            <button class="btn btn-primary" type="submit" form="">Confirmar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: confirmar eliminar usuario de la comunidad -->
+<div class="modal-overlay" id="modalEliminarUsuario">
+    <div class="modal-box">
+        <button class="modal-close" onclick="cerrarModal('modalEliminarUsuario')">&times;</button>
+        <h3>¿Estás seguro que quieres eliminar al siguiente usuario?</h3>
+        <p class="modal-desc">Esta acción es irreversible.</p>
+        <div class="modal-actions">
+            <button class="btn btn-outline" onclick="cerrarModal('modalEliminarUsuario')">Cancelar</button>
+            <button class="btn btn-primary" id="modalEliminarUsuarioConfirmar">Confirmar</button>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Comunidades Virtuales - Inicio</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('inicio')}"></div>
+
+    <div class="main-content">
+        <h1 class="page-title">Bienvenido a Comunidades Virtuales</h1>
+        <p class="page-subtitle">Selecciona una opción del menú para comenzar.</p>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Comunidades Virtuales - Comunidades</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('comunidades')}"></div>
+
+    <div class="main-content">
+        <div class="breadcrumb">Comunidades &nbsp;&gt;&nbsp; Mi comunidad &nbsp;&gt;&nbsp; Inicio</div>
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+            <h1 class="page-title">Comunidades</h1>
+            <a class="btn btn-primary" th:href="@{/admin/comunidades/crear}">+ Crear comunidad</a>
+        </div>
+
+        <!-- Grid de comunidades -->
+        <div class="comunidad-grid">
+            <div class="comunidad-card" th:each="com : ${comunidades}">
+                <img th:src="${com.img}" alt="img comunidad"/>
+                <div class="info">
+                    <span class="nombre">
+                        <span class="dot" th:style="'background:' + ${com.color}"></span>
+                        <span th:text="${com.nombre}">Quechua</span>
+                    </span>
+                    <a class="btn btn-outline btn-sm" th:href="@{/admin/comunidades/editar/{id}(id=${com.id})}">Editar</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel inferior: roles, categorias, donut -->
+        <div class="panel-row">
+            <div class="card">
+                <h4>Roles en la comunidad</h4>
+                <div class="role-row" th:each="r : ${rolesResumen}">
+                    <span th:text="${r.nombre}">Docente</span>
+                    <strong th:text="${r.cantidad}">12</strong>
+                </div>
+            </div>
+            <div class="card">
+                <h4>Categorías</h4>
+                <div class="role-row" th:each="c : ${categorias}">
+                    <span th:text="${c.nombre}">Lengua</span>
+                    <strong th:text="${c.cantidad}">8</strong>
+                </div>
+            </div>
+            <div class="card donut-wrap">
+                <div>
+                    <svg width="120" height="120" viewBox="0 0 36 36">
+                        <circle cx="18" cy="18" r="16" fill="none" stroke="#e9eaee" stroke-width="4"></circle>
+                        <circle cx="18" cy="18" r="16" fill="none" stroke="#e8453c" stroke-width="4"
+                                stroke-dasharray="70 100" stroke-dashoffset="25"></circle>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

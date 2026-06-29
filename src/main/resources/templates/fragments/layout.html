@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"></head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<div th:fragment="navbar" class="navbar">
+    <button class="menu-toggle"><i class="fa fa-bars"></i>&#9776;</button>
+    <div class="brand">COMUNIDADES VIRTUALES</div>
+    <div class="search-box">
+        <input type="text" placeholder="Buscar en Comunidades Virtuales"/>
+        <span class="icon-search">&#128269;</span>
+    </div>
+    <div class="nav-icons">
+        <a class="icon-btn" th:href="@{/admin/notificaciones}">
+            &#128276;
+            <span class="badge">3</span>
+        </a>
+        <a class="icon-btn" th:href="@{/admin/perfil}">&#128100;</a>
+    </div>
+</div>
+
+<!-- ============ SIDEBAR ADMIN/DOCENTE ============ -->
+<div th:fragment="sidebar(activo)" class="sidebar">
+    <a class="menu-item" th:classappend="${activo == 'inicio'} ? 'active'" data-path="/inicio" th:href="@{/inicio}">
+        <span>&#8962;</span> Inicio
+    </a>
+    <a class="menu-item" th:classappend="${activo == 'comunidades'} ? 'active'" data-path="/admin/comunidades" th:href="@{/admin/comunidades}">
+        <span>&#9737;</span> Comunidades
+    </a>
+    <a class="menu-item" th:classappend="${activo == 'miembros'} ? 'active'" data-path="/admin/miembros" th:href="@{/admin/miembros}">
+        <span>&#128101;</span> Miembros
+    </a>
+    <a class="menu-item" th:classappend="${activo == 'mensajes'} ? 'active'" data-path="/admin/mensajes" th:href="@{/admin/mensajes}">
+        <span>&#128172;</span> Mensajes
+    </a>
+    <a class="menu-item" th:classappend="${activo == 'publicaciones'} ? 'active'" data-path="/docente/publicaciones" th:href="@{/docente/publicaciones}">
+        <span>&#128196;</span> Publicaciones
+    </a>
+    <a class="menu-item" th:classappend="${activo == 'eventos'} ? 'active'" data-path="/docente/eventos" th:href="@{/docente/eventos}">
+        <span>&#128197;</span> Eventos
+    </a>
+    <div class="menu-divider"></div>
+    <a class="menu-item" data-path="/ayuda" th:href="@{/ayuda}">
+        <span>&#9432;</span> Ayuda
+    </a>
+    <a class="menu-item" th:href="@{/logout}">
+        <span>&#10148;</span> Cerrar sesión
+    </a>
+</div>
+
+</body>
+</html>

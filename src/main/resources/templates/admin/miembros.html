@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Comunidades Virtuales - Miembros</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('miembros')}"></div>
+
+    <div class="main-content">
+        <h1 class="page-title">Miembros</h1>
+        <p class="page-subtitle">Gestiona los miembros de todas las comunidades nativas del Perú.</p>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <span class="stat-icon bg-azul">&#128101;</span>
+                <div><div class="stat-value" th:text="${stats.totalMiembros}">1,248</div><div class="stat-label">Total de miembros</div></div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon bg-verde">&#10003;</span>
+                <div><div class="stat-value" th:text="${stats.administradores}">12</div><div class="stat-label">Administradores</div></div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon bg-amarillo">&#128188;</span>
+                <div><div class="stat-value" th:text="${stats.gestores}">48</div><div class="stat-label">Gestores</div></div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon bg-rojo">&#128101;</span>
+                <div><div class="stat-value" th:text="${stats.miembros}">1,188</div><div class="stat-label">Miembros</div></div>
+            </div>
+        </div>
+
+        <div class="panel-row" style="grid-template-columns: 2.3fr 1fr;">
+            <div>
+                <div class="tabs" data-grupo="miembrosTabs">
+                    <button class="tab active" onclick="activarTab('miembrosTabs', this)">Todos los miembros</button>
+                    <button class="tab" onclick="activarTab('miembrosTabs', this)">Administradores</button>
+                    <button class="tab" onclick="activarTab('miembrosTabs', this)">Gestores</button>
+                    <button class="tab" onclick="activarTab('miembrosTabs', this)">Miembros</button>
+                </div>
+
+                <div style="display:flex; justify-content:flex-end; gap:10px; margin-bottom:10px;">
+                    <button class="btn btn-outline btn-sm">&#8595; Exportar</button>
+                    <a class="btn btn-primary btn-sm" th:href="@{/admin/miembros/invitar}">+ Invitar miembro</a>
+                </div>
+
+                <div class="filters-row">
+                    <input type="text" placeholder="Buscar miembro por nombre o correo..."/>
+                    <select><option>Filtrar por comunidad</option></select>
+                    <select><option>Filtrar por rol</option></select>
+                    <select><option>Estado: Activo</option></select>
+                </div>
+                <button class="btn btn-outline btn-sm" style="margin-bottom:10px;">&#9660; Filtros</button>
+
+                <table class="data-table">
+                    <thead>
+                    <tr><th>Miembro</th><th>Comunidad</th><th>Rol</th><th>Estado</th><th>Fecha de unión</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="m : ${miembros}">
+                        <td>
+                            <div class="persona-cell">
+                                <span class="avatar" th:style="'background:' + ${m.color}" th:text="${m.iniciales}">JR</span>
+                                <div>
+                                    <div class="nombre" th:text="${m.nombre}">Juan Rodríguez</div>
+                                    <div class="correo" th:text="${m.correo}">juan.rodriguez@minedu.gob.pe</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td th:text="${m.comunidad}">Quechua</td>
+                        <td>
+                            <select class="rol-select">
+                                <option th:text="${m.rol}" selected>Administrador</option>
+                            </select>
+                        </td>
+                        <td><span class="badge-estado" th:classappend="${m.estado}" th:text="${#strings.capitalize(m.estado)}">Activo</span></td>
+                        <td th:text="${m.fechaUnion}">15/03/2024</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <div class="pagination">
+                    <span th:text="'Mostrando ' + ${miembros.size()} + ' de ' + ${stats.totalMiembros} + ' miembros'">Mostrando 4 de 1,248 miembros</span>
+                    <div class="pages">
+                        <span class="page-btn">&#8249;</span>
+                        <span class="page-btn active">1</span>
+                        <span class="page-btn">2</span>
+                        <span class="page-btn">3</span>
+                        <span>...</span>
+                        <span class="page-btn">176</span>
+                        <span class="page-btn">&#8250;</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="card" style="margin-bottom:16px;">
+                    <h4>Gestión de miembros</h4>
+                    <p style="font-size:12px; color:var(--gris-500); margin-top:-6px;">Como administrador puedes:</p>
+                    <div class="role-row"><span>&#10003; Invitar nuevos miembros a las comunidades.</span></div>
+                    <div class="role-row"><span>&#10003; Asignar roles y permisos.</span></div>
+                    <div class="role-row"><span>&#10003; Editar la información de los miembros.</span></div>
+                    <div class="role-row"><span>&#10003; Activar o desactivar miembros.</span></div>
+                </div>
+                <div class="card">
+                    <h4>Roles disponibles</h4>
+                    <div class="role-row">
+                        <span>&#128081; <strong>Administrador</strong><br/><small style="color:var(--gris-500);">Acceso completo a la comunidad y gestión de miembros.</small></span>
+                    </div>
+                    <div class="role-row">
+                        <span>&#127891; <strong>Docente</strong><br/><small style="color:var(--gris-500);">Gestiona contenido, foros y crea actividades.</small></span>
+                    </div>
+                    <div class="role-row">
+                        <span>&#128100; <strong>Estudiante</strong><br/><small style="color:var(--gris-500);">Participa en la comunidad, publica y comenta.</small></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>
